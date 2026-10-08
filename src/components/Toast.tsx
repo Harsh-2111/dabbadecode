@@ -17,7 +17,7 @@ export const ToastContainer: React.FC<ToastContainerProps> = ({ toasts, onDismis
 
   return (
     <div
-      className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"
+      className="fixed bottom-4 left-4 right-4 z-50 flex flex-col gap-2 w-auto max-w-sm pointer-events-none sm:bottom-5 sm:left-auto sm:right-5 sm:w-full"
       role="region"
       aria-live="polite"
       aria-label="Notifications"

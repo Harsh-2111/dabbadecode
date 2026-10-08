@@ -64,17 +64,47 @@ const ConfusionMatrixTable: React.FC<{
         Rows are actual labels; columns are predicted labels. Unrecognized predictions are excluded.
       </p>
     </div>
-    <div className="overflow-x-auto">
-      <table className="w-full text-center border-collapse min-w-[480px]">
+    <div className="grid grid-cols-1 gap-3 sm:hidden">
+      {matrix.labels.map((actual) => {
+        const row = matrix.matrix[actual] || {};
+        const total = matrix.labels.reduce((sum, predicted) => sum + (row[predicted] || 0), 0);
+        const recall = total ? ((row[actual] || 0) / total) * 100 : 0;
+        return (
+          <section key={actual} className="rounded-xl border border-[#1F2A44]/10 bg-[#FAF7F2] p-3">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <h3 className="text-xs font-semibold text-[#1F2A44]">{actual}</h3>
+              <span className="text-[11px] font-mono font-semibold text-[#1F2A44]/70">
+                Recall {recall.toFixed(1)}%
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              {matrix.labels.map((predicted) => (
+                <div
+                  key={predicted}
+                  className="flex min-w-0 items-center justify-between gap-2 rounded-lg border border-[#1F2A44]/5 bg-white px-2 py-1.5 text-[11px]"
+                >
+                  <span className="truncate text-[#1F2A44]/70">{predicted}</span>
+                  <span className="font-mono font-semibold tabular-nums text-[#1F2A44]">
+                    {row[predicted] || 0}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+    <div className="hidden sm:block">
+      <table className="w-full table-fixed text-center border-collapse">
         <thead>
           <tr className="text-xs text-[#1F2A44]/60 border-b border-[#1F2A44]/10">
-            <th className="py-2.5 px-3 text-left font-mono font-medium">Actual \ Predicted</th>
+            <th className="w-1/5 py-2.5 px-1 text-left font-mono text-[10px] font-medium sm:px-2 sm:text-xs">Actual \ Predicted</th>
             {matrix.labels.map((label) => (
-              <th key={label} className="py-2.5 px-3 font-medium text-[#1F2A44]">
+              <th key={label} className="break-words py-2.5 px-1 text-[10px] font-medium text-[#1F2A44] sm:px-2 sm:text-xs">
                 {label}
               </th>
             ))}
-            <th className="py-2.5 px-3 font-mono font-medium text-[#1F2A44]">Recall</th>
+            <th className="w-[14%] py-2.5 px-1 font-mono text-[10px] font-medium text-[#1F2A44] sm:px-2 sm:text-xs">Recall</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-[#1F2A44]/5 text-xs font-mono">
@@ -84,16 +114,16 @@ const ConfusionMatrixTable: React.FC<{
             const recall = total ? ((row[actual] || 0) / total) * 100 : 0;
             return (
               <tr key={actual}>
-                <td className="py-3 px-3 text-left font-sans font-medium text-[#1F2A44]">
+                <td className="break-words py-3 px-1 text-left font-sans text-[10px] font-medium text-[#1F2A44] sm:px-2 sm:text-xs">
                   {actual}
                 </td>
                 {matrix.labels.map((predicted) => {
                   const count = row[predicted] || 0;
                   const isDiagonal = actual === predicted;
                   return (
-                    <td key={predicted} className="py-2.5 px-2">
+                    <td key={predicted} className="py-2.5 px-1 sm:px-2">
                       <div
-                        className={`py-2 px-3 rounded-lg font-semibold tabular-nums ${
+                        className={`rounded-lg py-2 px-1 text-[10px] font-semibold tabular-nums sm:px-2 sm:text-xs ${
                           isDiagonal
                             ? 'bg-[#2F6FED]/15 text-[#1F2A44] border border-[#2F6FED]/30'
                             : count > 0
@@ -106,7 +136,7 @@ const ConfusionMatrixTable: React.FC<{
                     </td>
                   );
                 })}
-                <td className="py-3 px-3 font-bold text-[#1F2A44]">{recall.toFixed(1)}%</td>
+                <td className="py-3 px-1 text-[10px] font-bold text-[#1F2A44] sm:px-2 sm:text-xs">{recall.toFixed(1)}%</td>
               </tr>
             );
           })}
@@ -230,8 +260,8 @@ export const EvaluationPage: React.FC = () => {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-8">
-        <div className="lg:col-span-7 bg-white rounded-2xl p-6 border border-[#1F2A44]/10 shadow-sm">
+      <div className="grid min-w-0 grid-cols-1 gap-6 items-start mb-8 xl:grid-cols-12 xl:gap-8">
+        <div className="min-w-0 bg-white rounded-2xl p-4 sm:p-6 border border-[#1F2A44]/10 shadow-sm xl:col-span-7">
           <div className="flex items-center justify-between pb-3 border-b border-[#1F2A44]/10 mb-4">
             <h2 className="text-sm font-semibold text-[#1F2A44]">
               Accuracy per Lighting Condition (%)
@@ -240,7 +270,7 @@ export const EvaluationPage: React.FC = () => {
               N = {evaluation.total_images}
             </span>
           </div>
-          <div className="h-72 w-full pt-2">
+          <div className="h-72 w-full min-w-0 pt-2">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#1F2A44" strokeOpacity={0.08} />
@@ -263,15 +293,15 @@ export const EvaluationPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="lg:col-span-5 bg-white rounded-2xl p-6 border border-[#1F2A44]/10 shadow-sm">
+        <div className="min-w-0 bg-white rounded-2xl p-4 sm:p-6 border border-[#1F2A44]/10 shadow-sm xl:col-span-5">
           <div className="pb-3 border-b border-[#1F2A44]/10 mb-4">
             <h2 className="text-sm font-semibold text-[#1F2A44]">Accuracy Summary</h2>
           </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left">
+          <div className="hidden xl:block">
+            <table className="w-full table-fixed text-[10px] text-left">
               <thead>
                 <tr className="border-b border-[#1F2A44]/10 text-[#1F2A44]/60 font-mono text-[11px]">
-                  <th className="py-2.5">Task</th>
+                  <th className="w-[30%] py-2.5">Task</th>
                   {LIGHTING_CONDITIONS.map((condition) => (
                     <th key={condition} className="py-2.5 text-right">{condition}</th>
                   ))}
@@ -298,6 +328,32 @@ export const EvaluationPage: React.FC = () => {
                 ))}
               </tbody>
             </table>
+          </div>
+          <div className="grid grid-cols-1 gap-3 xl:hidden">
+            {([
+              ['Color HSV', 'color_accuracy', 'color', '#2FA66A'],
+              ['Contour Shape', 'shape_accuracy', 'shape', '#2F6FED'],
+              ['Delivery Code', 'end_to_end_accuracy', 'end_to_end', '#1F2A44'],
+            ] as const).map(([label, lightingKey, overallKey, color]) => (
+              <section key={label} className="rounded-xl border border-[#1F2A44]/10 bg-[#FAF7F2] p-3">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <h3 className="text-xs font-semibold text-[#1F2A44]">{label}</h3>
+                  <span className="font-mono text-xs font-bold" style={{ color }}>
+                    {formatPercent(evaluation.accuracy[overallKey])}
+                  </span>
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  {LIGHTING_CONDITIONS.map((condition) => (
+                    <div key={condition} className="min-w-0 rounded-lg border border-[#1F2A44]/5 bg-white px-2 py-1.5">
+                      <div className="text-[10px] text-[#1F2A44]/60">{condition}</div>
+                      <div className="font-mono text-[11px] font-medium tabular-nums text-[#1F2A44]">
+                        {formatPercent(evaluation.lighting[condition][lightingKey])}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            ))}
           </div>
           <div className="mt-4 pt-3 border-t border-[#1F2A44]/10 flex items-center justify-between text-[11px] text-[#1F2A44]/60">
             <span>Overall exact-code accuracy:</span>

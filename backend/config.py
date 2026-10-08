@@ -26,17 +26,17 @@ COLOR_HSV_RANGES: dict[str, tuple[HSVRange, ...]] = {
 }
 
 COLOR_INSTRUCTIONS: dict[str, str] = {
-    "Red": "Station A",
-    "Blue": "Station B",
-    "Green": "Station C",
-    "Yellow": "Station D",
+    "Red": "Hub Alpha · Bandra Kurla Complex",
+    "Blue": "Checkpoint North · Andheri East",
+    "Green": "Dispatch Node · Lower Parel",
+    "Yellow": "Service Stop · Powai",
 }
 
 SYMBOL_INSTRUCTIONS: dict[str, str] = {
-    "Circle": "Building 1",
-    "Square": "Building 2",
-    "Triangle": "Building 3",
-    "Star": "Building 4",
+    "Circle": "Godrej One · Vikhroli East",
+    "Square": "Peninsula Corporate Park · Lower Parel",
+    "Triangle": "One BKC · Bandra Kurla Complex",
+    "Star": "Express Towers · Nariman Point",
 }
 
 DEFAULT_TUNER_PARAMS: dict[str, int] = {
@@ -53,10 +53,10 @@ DEFAULT_TUNER_PARAMS: dict[str, int] = {
 
 
 def get_delivery_instruction(color: str, symbol: str) -> str:
-    """Return the station and building instruction for a color-symbol pair."""
+    """Return the Mumbai checkpoint and destination for a color-symbol pair."""
     try:
-        station = COLOR_INSTRUCTIONS[color]
-        building = SYMBOL_INSTRUCTIONS[symbol]
+        checkpoint = COLOR_INSTRUCTIONS[color]
+        destination = SYMBOL_INSTRUCTIONS[symbol]
     except KeyError as error:
         raise ValueError(f"Unsupported color or symbol: {error.args[0]}") from error
-    return f"{station} → {building}"
+    return f"{checkpoint} → {destination}"

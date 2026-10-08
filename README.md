@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | **Purpose** | Decode one of four lid colors and one of four geometric symbols |
-| **Output example** | `Blue + Triangle` → `Station B → Building 3` |
+| **Output example** | `Blue + Triangle` → `Checkpoint North · Andheri East → One BKC · Bandra Kurla Complex` |
 | **Frontend** | React, Vite, TypeScript, Tailwind CSS |
 | **Backend** | Python, Flask, Flask-CORS |
 | **Computer vision and evaluation** | OpenCV, NumPy, Pandas |
@@ -19,14 +19,21 @@ This mini-project combines a browser-based scanning and tuning interface with a 
 
 ## How decoding works
 
-Each lid encodes a route as a color plus a shape:
+Each lid encodes a project-codebook route as a color plus a shape. These are illustrative Mumbai nodes and destinations, not official Dabbawala service stops or a representation of a real operational dispatch route.
 
-| Lid color | Station | Symbol | Building |
-|---|---|---|---|
-| Red | Station A | Circle | Building 1 |
-| Blue | Station B | Square | Building 2 |
-| Green | Station C | Triangle | Building 3 |
-| Yellow | Station D | Star | Building 4 |
+| Lid color | Project checkpoint |
+|---|---|
+| Red | Hub Alpha · Bandra Kurla Complex |
+| Blue | Checkpoint North · Andheri East |
+| Green | Dispatch Node · Lower Parel |
+| Yellow | Service Stop · Powai |
+
+| Symbol | Mumbai destination |
+|---|---|
+| Circle | Godrej One · Vikhroli East |
+| Square | Peninsula Corporate Park · Lower Parel |
+| Triangle | One BKC · Bandra Kurla Complex |
+| Star | Express Towers · Nariman Point |
 
 The classical vision pipeline has ten logical stages:
 
@@ -38,7 +45,7 @@ The classical vision pipeline has ten logical stages:
 6. **Canny edges** — derive an edge map from the cleaned binary mask.
 7. **Contour extraction** — retain a sufficiently large external contour and draw it on the resized source image.
 8. **Geometric analysis and shape classification** — calculate area, perimeter, circularity, polygon corner count, solidity, and aspect ratio; classify Circle, Square, Triangle, or Star using geometric rules.
-9. **Code lookup** — map the detected color and shape to its station/building instruction.
+9. **Code lookup** — map the detected color and shape to an illustrative Mumbai checkpoint/destination instruction.
 10. **Confidence scoring** — combine contour size, shape fit, and mask density into a bounded, explainable score from 0 to 1.
 
 The API returns six visual previews (`original`, `hsv`, `mask`, `cleaned`, `edges`, and `contour`) alongside the decoded result and metrics. The ten stages describe the processing logic; they are not ten separate preview images.

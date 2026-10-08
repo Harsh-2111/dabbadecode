@@ -111,10 +111,10 @@ def test_valid_image_upload_rejects_unsafe_or_invalid_content(
 @pytest.mark.parametrize(
     ("color", "expected"),
     [
-        ("Red", "Station A"),
-        ("Blue", "Station B"),
-        ("Green", "Station C"),
-        ("Yellow", "Station D"),
+        ("Red", "Hub Alpha · Bandra Kurla Complex"),
+        ("Blue", "Checkpoint North · Andheri East"),
+        ("Green", "Dispatch Node · Lower Parel"),
+        ("Yellow", "Service Stop · Powai"),
     ],
 )
 def test_color_instruction_mapping(color: str, expected: str) -> None:
@@ -124,10 +124,10 @@ def test_color_instruction_mapping(color: str, expected: str) -> None:
 @pytest.mark.parametrize(
     ("symbol", "expected"),
     [
-        ("Circle", "Building 1"),
-        ("Square", "Building 2"),
-        ("Triangle", "Building 3"),
-        ("Star", "Building 4"),
+        ("Circle", "Godrej One · Vikhroli East"),
+        ("Square", "Peninsula Corporate Park · Lower Parel"),
+        ("Triangle", "One BKC · Bandra Kurla Complex"),
+        ("Star", "Express Towers · Nariman Point"),
     ],
 )
 def test_symbol_instruction_mapping(symbol: str, expected: str) -> None:
@@ -135,7 +135,9 @@ def test_symbol_instruction_mapping(symbol: str, expected: str) -> None:
 
 
 def test_combined_delivery_instruction() -> None:
-    assert config.get_delivery_instruction("Blue", "Triangle") == "Station B → Building 3"
+    assert config.get_delivery_instruction("Blue", "Triangle") == (
+        "Checkpoint North · Andheri East → One BKC · Bandra Kurla Complex"
+    )
 
 
 def test_red_hsv_range_wraps_around_hue_boundary() -> None:

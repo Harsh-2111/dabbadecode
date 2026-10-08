@@ -5,6 +5,10 @@ const files = {
   api: await readFile(new URL('../src/api.ts', import.meta.url), 'utf8'),
   app: await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8'),
   scan: await readFile(new URL('../src/pages/ScanPage.tsx', import.meta.url), 'utf8'),
+  codebook: await readFile(
+    new URL('../src/utils/imagePipeline.ts', import.meta.url),
+    'utf8'
+  ),
   evaluation: await readFile(
     new URL('../src/pages/EvaluationPage.tsx', import.meta.url),
     'utf8'
@@ -22,6 +26,18 @@ assert.match(files.app, /handleRunPipeline\(undefined, undefined, undefined, mod
 assert.match(files.app, /handleRunPipeline\(currentImage, undefined, undefined, 'manual'\)/);
 assert.match(files.scan, /onRunPipeline\('auto'\)/);
 assert.match(files.evaluation, /fetchEvaluationResults\(\)/);
+for (const location of [
+  'Hub Alpha · Bandra Kurla Complex',
+  'Checkpoint North · Andheri East',
+  'Dispatch Node · Lower Parel',
+  'Service Stop · Powai',
+  'Godrej One · Vikhroli East',
+  'Peninsula Corporate Park · Lower Parel',
+  'One BKC · Bandra Kurla Complex',
+  'Express Towers · Nariman Point',
+]) {
+  assert.ok(files.codebook.includes(location), `Missing route codebook entry: ${location}`);
+}
 
 const baseUrl = process.env.DABBADECODE_API_URL || 'http://localhost:5000';
 const healthResponse = await fetch(`${baseUrl}/api/health`);
@@ -70,6 +86,10 @@ for (const mode of ['auto', 'manual']) {
   assert.equal('error' in processResult, false);
   assert.equal(processResult.color, 'Blue');
   assert.equal(processResult.shape, 'Circle');
+  assert.equal(
+    processResult.instruction,
+    'Checkpoint North · Andheri East → Godrej One · Vikhroli East'
+  );
   assert.ok(processResult.confidence >= 0 && processResult.confidence <= 1);
   assert.deepEqual(
     Object.keys(processResult.stages).sort(),

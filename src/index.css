@@ -1,5 +1,39 @@
 @import "tailwindcss";
 
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+}
+
+html {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+#root,
+main {
+  min-width: 0;
+}
+
 @layer base {
   :root {
     --font-heading: 'Sora', sans-serif;
@@ -19,6 +53,18 @@
 
   code, pre, .font-mono {
     font-family: var(--font-mono);
+  }
+}
+
+@media (pointer: coarse) {
+  button,
+  select {
+    min-height: 44px;
+  }
+
+  input[type="range"] {
+    min-height: 36px;
+    touch-action: pan-y;
   }
 }
 

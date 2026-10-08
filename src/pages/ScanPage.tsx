@@ -97,7 +97,7 @@ export const ScanPage: React.FC<ScanPageProps> = ({
         <div className="lg:col-span-7 flex flex-col items-center w-full">
           {/* Circular "Tiffin Lid" Viewport: responsive sizing for mobile & desktop */}
           <div
-            className={`relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 rounded-full p-2.5 sm:p-3.5 md:p-4 bg-gradient-to-b from-[#E2E6E9] via-[#C8CCD2] to-[#8C939E] shadow-2xl transition-all duration-300 ${
+            className={`relative h-[min(16rem,85vw)] w-[min(16rem,85vw)] sm:h-80 sm:w-80 md:h-96 md:w-96 rounded-full p-2.5 sm:p-3.5 md:p-4 bg-gradient-to-b from-[#E2E6E9] via-[#C8CCD2] to-[#8C939E] shadow-2xl transition-all duration-300 ${
               isDragging ? 'ring-4 ring-[#2F6FED] scale-102' : ''
             }`}
             onDragOver={handleDragOver}
@@ -159,7 +159,7 @@ export const ScanPage: React.FC<ScanPageProps> = ({
               />
               <button
                 onClick={() => fileInputRef.current?.click()}
-                className="flex-1 flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 bg-white hover:bg-white/80 border border-[#1F2A44]/15 rounded-xl text-xs font-medium text-[#1F2A44] shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F2A44]"
+                className="min-h-11 flex-1 flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-2.5 bg-white hover:bg-white/80 border border-[#1F2A44]/15 rounded-xl text-xs font-medium text-[#1F2A44] shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F2A44]"
               >
                 <Upload className="w-4 h-4 text-[#1F2A44]/70 shrink-0" />
                 <span>Upload Photo</span>
@@ -167,7 +167,7 @@ export const ScanPage: React.FC<ScanPageProps> = ({
 
               <button
                 onClick={onOpenWebcam}
-                className="flex-1 flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 bg-white hover:bg-white/80 border border-[#1F2A44]/15 rounded-xl text-xs font-medium text-[#1F2A44] shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F2A44]"
+                className="min-h-11 flex-1 flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-4 py-2.5 bg-white hover:bg-white/80 border border-[#1F2A44]/15 rounded-xl text-xs font-medium text-[#1F2A44] shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F2A44]"
               >
                 <Camera className="w-4 h-4 text-[#1F2A44]/70 shrink-0" />
                 <span>Use Webcam</span>
@@ -177,7 +177,7 @@ export const ScanPage: React.FC<ScanPageProps> = ({
             <button
               onClick={() => onRunPipeline('auto')}
               disabled={loading || !currentImage}
-              className="w-full flex items-center justify-center gap-2 py-3 px-6 bg-[#1F2A44] text-white hover:bg-[#1F2A44]/90 disabled:opacity-50 rounded-xl text-sm font-semibold shadow-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F2A44]"
+              className="min-h-12 w-full flex items-center justify-center gap-2 py-3 px-6 bg-[#1F2A44] text-white hover:bg-[#1F2A44]/90 disabled:opacity-50 rounded-xl text-sm font-semibold shadow-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F2A44]"
             >
               {loading ? (
                 <>
@@ -209,7 +209,7 @@ export const ScanPage: React.FC<ScanPageProps> = ({
                   <button
                     key={sample.id}
                     onClick={() => onSelectSample(sample)}
-                    className={`flex flex-col items-center p-2 rounded-xl border bg-white text-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F2A44] ${
+                    className={`min-h-20 min-w-0 flex flex-col items-center p-2 rounded-xl border bg-white text-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F2A44] ${
                       isSelected
                         ? 'border-[#1F2A44] shadow-xs bg-[#FAF7F2]'
                         : 'border-[#1F2A44]/10 hover:border-[#1F2A44]/30'
@@ -286,7 +286,7 @@ export const ScanPage: React.FC<ScanPageProps> = ({
 
                 {/* Primary Delivery Instruction */}
                 <div className="p-5 sm:p-6 rounded-xl bg-[#FAF7F2] border border-[#1F2A44]/10">
-                  <div className="text-2xl sm:text-3xl font-bold text-[#1F2A44] tracking-tight leading-snug">
+                  <div className="break-words text-xl sm:text-3xl font-bold text-[#1F2A44] tracking-tight leading-snug">
                     {result.instruction}
                   </div>
                 </div>

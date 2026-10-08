@@ -86,7 +86,9 @@ def test_process_returns_frontend_contract_for_valid_sample(client, mode: str) -
     assert_success_contract(data)
     assert data["color"] == "Blue"
     assert data["shape"] == "Circle"
-    assert data["instruction"] == "Station B → Building 1"
+    assert data["instruction"] == (
+        "Checkpoint North · Andheri East → Godrej One · Vikhroli East"
+    )
 
 
 def test_process_defaults_to_manual_mode(client) -> None:

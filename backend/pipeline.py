@@ -223,7 +223,7 @@ def identify_color(
 
 
 def decode_code(color: str | None, shape: str | None) -> tuple[str, str, str]:
-    """Map valid detected color and shape names to a delivery instruction."""
+    """Map valid color and shape labels to an illustrative Mumbai route."""
     if color not in COLOR_INSTRUCTIONS or shape not in SYMBOL_INSTRUCTIONS:
         return "None", "Unrecognized", "No Code Detected"
     return color, shape, f"{COLOR_INSTRUCTIONS[color]} → {SYMBOL_INSTRUCTIONS[shape]}"

@@ -23,12 +23,11 @@ export const AboutPage: React.FC = () => {
         <section className="bg-white rounded-2xl p-6 sm:p-7 border border-[#1F2A44]/10 shadow-sm">
           <h2 className="text-base font-semibold text-[#1F2A44] mb-3">Project Summary</h2>
           <p className="text-sm text-[#1F2A44]/80 leading-relaxed">
-            The Mumbai Dabbawalas operate a legendary, world-renowned logistics network delivering over
-            200,000 homemade lunches daily with Six Sigma precision. Rather than modern digital barcoding,
-            each steel tiffin container lid is painted with a distinct shorthand code combining vibrant
-            colors and geometric shapes. DabbaDecode applies classical computer-vision algorithms to
-            photograph a tiffin lid, segment the painted mark, classify the color and geometric symbol,
-            and instantly translate the pair into a structured railway station and delivery building instruction.
+            DabbaDecode is a computer-vision prototype inspired by Mumbai's tiffin-delivery context.
+            It treats colored geometric marks as a demonstration code, applies classical image-processing
+            algorithms to classify them, and maps the result to an illustrative Mumbai checkpoint-to-destination
+            instruction. The codebook uses real locality and property names, but the pairings are fictional
+            project examples, not official dabbawala routes or property affiliations.
           </p>
         </section>
 
@@ -52,7 +51,7 @@ export const AboutPage: React.FC = () => {
               <h3 className="font-semibold text-[#1F2A44] mb-1">2. Color Thresholding (Binary Mask)</h3>
               <p>
                 Calibrated lower and upper HSV thresholds isolate pixels corresponding to the four designated
-                transit colors (Red, Blue, Green, or Yellow). Pixels within the range turn white (value 255),
+                code colors (Red, Blue, Green, or Yellow). Pixels within the range turn white (value 255),
                 while the stainless steel background turns black (value 0).
               </p>
             </div>
@@ -79,8 +78,10 @@ export const AboutPage: React.FC = () => {
             <div>
               <h3 className="font-semibold text-[#1F2A44] mb-1">5. Codebook Translation</h3>
               <p>
-                The classified color (Station A–D) and geometry (Building 1–4) are cross-referenced with the 16-entry
-                dabbawala routing codebook to generate the final human-readable delivery dispatch ticket.
+                The classified color and geometry are cross-referenced with the codebook. Colors map to
+                project service nodes in Bandra Kurla Complex, Andheri East, Lower Parel, and Powai;
+                symbols map to named Mumbai commercial destinations. The 16 possible pairs generate a
+                human-readable route instruction.
               </p>
             </div>
           </div>

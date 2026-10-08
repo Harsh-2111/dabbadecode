@@ -49,18 +49,18 @@ export const TunerPage: React.FC<TunerPageProps> = ({
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:gap-3">
           {/* Preset Selector */}
-          <div className="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-[#1F2A44]/15 shadow-xs">
+          <div className="flex min-w-0 items-center justify-between gap-2 bg-white px-3 py-1.5 rounded-xl border border-[#1F2A44]/15 shadow-xs">
             <span className="text-xs font-medium text-[#1F2A44]/70">Preset:</span>
             <select
               value={selectedColorPreset}
               onChange={(e) => onSelectColorPreset(e.target.value as DetectedColor)}
-              className="text-xs font-semibold text-[#1F2A44] bg-transparent focus:outline-none cursor-pointer"
+              className="w-3/4 min-w-0 max-w-full truncate text-xs font-semibold text-[#1F2A44] bg-transparent focus:outline-none cursor-pointer sm:w-auto"
             >
               {colorPresets.map((c) => (
                 <option key={c} value={c}>
-                  {c} ({CODE_COLORS[c].station})
+                  {c} ({CODE_COLORS[c].checkpoint})
                 </option>
               ))}
             </select>
@@ -69,7 +69,7 @@ export const TunerPage: React.FC<TunerPageProps> = ({
           {/* Reset button */}
           <button
             onClick={onResetParams}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-[#FAF7F2] border border-[#1F2A44]/15 text-[#1F2A44] text-xs font-medium rounded-xl shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F2A44]"
+            className="flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 bg-white hover:bg-[#FAF7F2] border border-[#1F2A44]/15 text-[#1F2A44] text-xs font-medium rounded-xl shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F2A44]"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Reset Defaults
@@ -81,8 +81,8 @@ export const TunerPage: React.FC<TunerPageProps> = ({
         {/* Controls Column */}
         <div className="lg:col-span-7 space-y-6">
           {/* HSV Ranges Panel */}
-          <div className="bg-white rounded-2xl p-6 border border-[#1F2A44]/10 shadow-sm">
-            <div className="flex items-center justify-between pb-4 border-b border-[#1F2A44]/10 mb-5">
+          <div className="min-w-0 bg-white rounded-2xl p-4 sm:p-6 border border-[#1F2A44]/10 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#1F2A44]/10 mb-5">
               <div className="flex items-center gap-2">
                 <Sliders className="w-4 h-4 text-[#1F2A44]" />
                 <h2 className="text-sm font-semibold text-[#1F2A44]">
@@ -204,8 +204,8 @@ export const TunerPage: React.FC<TunerPageProps> = ({
           </div>
 
           {/* Morphology & Edge Detection Panel */}
-          <div className="bg-white rounded-2xl p-6 border border-[#1F2A44]/10 shadow-sm">
-            <div className="flex items-center justify-between pb-4 border-b border-[#1F2A44]/10 mb-5">
+          <div className="min-w-0 bg-white rounded-2xl p-4 sm:p-6 border border-[#1F2A44]/10 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#1F2A44]/10 mb-5">
               <h2 className="text-sm font-semibold text-[#1F2A44]">
                 Morphology & Edge Parameters
               </h2>
@@ -287,7 +287,7 @@ export const TunerPage: React.FC<TunerPageProps> = ({
 
         {/* Right Column: Live Mask Preview */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="bg-white rounded-2xl p-6 border border-[#1F2A44]/10 shadow-sm">
+          <div className="min-w-0 bg-white rounded-2xl p-4 sm:p-6 border border-[#1F2A44]/10 shadow-sm">
             <div className="flex items-center justify-between pb-3 border-b border-[#1F2A44]/10 mb-4">
               <div className="flex items-center gap-2">
                 <Eye className="w-4 h-4 text-[#1F2A44]" />

@@ -101,7 +101,7 @@ export const WebcamModal: React.FC<WebcamModalProps> = ({ isOpen, onClose, onCap
       aria-label="Webcam capture"
     >
       <div
-        className="relative max-w-md w-full bg-white rounded-2xl shadow-2xl overflow-hidden border border-[#1F2A44]/10"
+        className="relative max-h-[calc(100dvh-2rem)] max-w-md w-full overflow-y-auto bg-white rounded-2xl shadow-2xl border border-[#1F2A44]/10"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#1F2A44]/10 bg-[#FAF7F2]">
@@ -119,7 +119,7 @@ export const WebcamModal: React.FC<WebcamModalProps> = ({ isOpen, onClose, onCap
         </div>
 
         <div className="p-4 bg-slate-950 flex flex-col items-center">
-          <div className="relative w-72 h-72 rounded-full overflow-hidden border-4 border-slate-700 shadow-inner bg-slate-900 flex items-center justify-center">
+          <div className="relative w-[min(18rem,75vw,45dvh)] aspect-square rounded-full overflow-hidden border-4 border-slate-700 shadow-inner bg-slate-900 flex items-center justify-center">
             {error ? (
               <div className="p-4 text-center text-xs text-rose-300 flex flex-col items-center gap-2">
                 <AlertCircle className="w-6 h-6 text-rose-400" />

@@ -4,7 +4,7 @@
  */
 
 import React, { useState } from 'react';
-import { Maximize2, ArrowRight } from 'lucide-react';
+import { Maximize2 } from 'lucide-react';
 import { PipelineStages } from '../types';
 import { ImageModal } from '../components/ImageModal';
 
@@ -84,22 +84,15 @@ export const PipelinePage: React.FC<PipelinePageProps> = ({ stages, loading }) =
       </div>
 
       {/* Horizontal Stepper */}
-      <div className="mb-8 overflow-x-auto pb-2">
-        <div className="flex items-center min-w-[640px] gap-2 p-2 bg-white rounded-2xl border border-[#1F2A44]/10 shadow-xs">
-          {STAGE_DEFINITIONS.map((stage, idx) => (
-            <React.Fragment key={stage.key}>
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FAF7F2] border border-[#1F2A44]/5 flex-1 min-w-[100px]">
+      <div className="mb-8 grid grid-cols-2 gap-2 rounded-2xl border border-[#1F2A44]/10 bg-white p-2 shadow-xs sm:grid-cols-3 lg:grid-cols-6">
+          {STAGE_DEFINITIONS.map((stage) => (
+              <div key={stage.key} className="flex min-w-0 items-center gap-2 rounded-xl border border-[#1F2A44]/5 bg-[#FAF7F2] px-2 py-2 sm:px-3">
                 <span className="w-5 h-5 rounded-full bg-[#1F2A44] text-white flex items-center justify-center text-[10px] font-mono font-bold shrink-0">
                   {stage.step}
                 </span>
-                <span className="text-xs font-medium text-[#1F2A44] truncate">{stage.title}</span>
+                <span className="min-w-0 break-words text-xs font-medium text-[#1F2A44]">{stage.title}</span>
               </div>
-              {idx < STAGE_DEFINITIONS.length - 1 && (
-                <ArrowRight className="w-3.5 h-3.5 text-[#1F2A44]/30 shrink-0" />
-              )}
-            </React.Fragment>
           ))}
-        </div>
       </div>
 
       {/* 6 Stage Cards Grid */}
@@ -114,7 +107,7 @@ export const PipelinePage: React.FC<PipelinePageProps> = ({ stages, loading }) =
               className="bg-white rounded-2xl border border-[#1F2A44]/10 shadow-sm overflow-hidden flex flex-col transition-all hover:shadow-md hover:border-[#1F2A44]/20 animate-in fade-in slide-in-from-bottom-2 duration-300"
             >
               {/* Card Header */}
-              <div className="p-4 border-b border-[#1F2A44]/10 flex items-center justify-between bg-[#FAF7F2]">
+              <div className="p-4 border-b border-[#1F2A44]/10 flex flex-wrap items-center justify-between gap-2 bg-[#FAF7F2]">
                 <div className="flex items-center gap-2">
                   <span className="w-5 h-5 rounded-full bg-[#1F2A44] text-white flex items-center justify-center text-[10px] font-mono font-bold">
                     {def.step}

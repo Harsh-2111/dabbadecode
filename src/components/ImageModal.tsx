@@ -48,7 +48,7 @@ export const ImageModal: React.FC<ImageModalProps> = ({
       aria-label={title}
     >
       <div
-        className="relative max-w-2xl w-full bg-white rounded-2xl shadow-2xl overflow-hidden border border-[#1F2A44]/10 animate-in fade-in zoom-in-95 duration-150"
+        className="relative max-h-[calc(100dvh-2rem)] max-w-2xl w-full overflow-y-auto bg-white rounded-2xl shadow-2xl border border-[#1F2A44]/10 animate-in fade-in zoom-in-95 duration-150"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-5 py-4 border-b border-[#1F2A44]/10 bg-[#FAF7F2]">

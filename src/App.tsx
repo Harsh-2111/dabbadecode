@@ -373,7 +373,7 @@ export default function App() {
       )}
 
       {/* Main Content Area */}
-      <main className="flex-1">
+      <main className="w-full min-w-0 flex-1">
         {currentPage === 'scan' && (
           <ScanPage
             currentImage={currentImage}

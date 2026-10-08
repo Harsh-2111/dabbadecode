@@ -5,18 +5,18 @@
 
 import { DetectedColor, DetectedShape, PipelineStages, ShapeMetrics, TunerParams } from '../types';
 
-export const CODE_COLORS: Record<DetectedColor, { hex: string; station: string; hsvRange: [number, number] }> = {
-  Red: { hex: '#E5484D', station: 'Station A', hsvRange: [0, 12] },
-  Blue: { hex: '#2F6FED', station: 'Station B', hsvRange: [100, 130] },
-  Green: { hex: '#2FA66A', station: 'Station C', hsvRange: [35, 85] },
-  Yellow: { hex: '#F5B400', station: 'Station D', hsvRange: [20, 35] },
+export const CODE_COLORS: Record<DetectedColor, { hex: string; checkpoint: string; hsvRange: [number, number] }> = {
+  Red: { hex: '#E5484D', checkpoint: 'Hub Alpha · Bandra Kurla Complex', hsvRange: [0, 12] },
+  Blue: { hex: '#2F6FED', checkpoint: 'Checkpoint North · Andheri East', hsvRange: [100, 130] },
+  Green: { hex: '#2FA66A', checkpoint: 'Dispatch Node · Lower Parel', hsvRange: [35, 85] },
+  Yellow: { hex: '#F5B400', checkpoint: 'Service Stop · Powai', hsvRange: [20, 35] },
 };
 
-export const CODE_SYMBOLS: Record<DetectedShape, { building: string; corners: number }> = {
-  Circle: { building: 'Building 1', corners: 0 },
-  Square: { building: 'Building 2', corners: 4 },
-  Triangle: { building: 'Building 3', corners: 3 },
-  Star: { building: 'Building 4', corners: 10 },
+export const CODE_SYMBOLS: Record<DetectedShape, { destination: string; corners: number }> = {
+  Circle: { destination: 'Godrej One · Vikhroli East', corners: 0 },
+  Square: { destination: 'Peninsula Corporate Park · Lower Parel', corners: 4 },
+  Triangle: { destination: 'One BKC · Bandra Kurla Complex', corners: 3 },
+  Star: { destination: 'Express Towers · Nariman Point', corners: 10 },
 };
 
 export const DEFAULT_TUNER_PARAMS: TunerParams = {
@@ -272,9 +272,9 @@ export function generateCVStages(
   canvas.height = height;
   const ctx = canvas.getContext('2d')!;
 
-  const station = CODE_COLORS[color].station;
-  const building = CODE_SYMBOLS[shape].building;
-  const instruction = `${station} → ${building}`;
+  const checkpoint = CODE_COLORS[color].checkpoint;
+  const destination = CODE_SYMBOLS[shape].destination;
+  const instruction = `${checkpoint} → ${destination}`;
 
   // Stage 1: Original
   let original = '';
@@ -450,8 +450,8 @@ export const SAMPLE_IMAGES: {
   shape: DetectedShape;
   instruction: string;
 }[] = [
-  { id: 'sample-1', name: 'Sample 1', color: 'Blue', shape: 'Triangle', instruction: 'Station B → Building 3' },
-  { id: 'sample-2', name: 'Sample 2', color: 'Red', shape: 'Circle', instruction: 'Station A → Building 1' },
-  { id: 'sample-3', name: 'Sample 3', color: 'Green', shape: 'Square', instruction: 'Station C → Building 2' },
-  { id: 'sample-4', name: 'Sample 4', color: 'Yellow', shape: 'Star', instruction: 'Station D → Building 4' },
+  { id: 'sample-1', name: 'Sample 1', color: 'Blue', shape: 'Triangle', instruction: 'Checkpoint North · Andheri East → One BKC · Bandra Kurla Complex' },
+  { id: 'sample-2', name: 'Sample 2', color: 'Red', shape: 'Circle', instruction: 'Hub Alpha · Bandra Kurla Complex → Godrej One · Vikhroli East' },
+  { id: 'sample-3', name: 'Sample 3', color: 'Green', shape: 'Square', instruction: 'Dispatch Node · Lower Parel → Peninsula Corporate Park · Lower Parel' },
+  { id: 'sample-4', name: 'Sample 4', color: 'Yellow', shape: 'Star', instruction: 'Service Stop · Powai → Express Towers · Nariman Point' },
 ];

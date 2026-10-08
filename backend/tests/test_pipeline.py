@@ -40,7 +40,9 @@ def test_preprocessing_and_pipeline_generate_all_previews() -> None:
     assert set(previews["stages"]) == PREVIEW_STAGES
     assert previews["color"] == "Blue"
     assert previews["shape"] == "Circle"
-    assert previews["instruction"] == "Station B → Building 1"
+    assert previews["instruction"] == (
+        "Checkpoint North · Andheri East → Godrej One · Vikhroli East"
+    )
     assert 0.0 <= previews["confidence"] <= 1.0
     assert set(previews["shape_metrics"]) == {
         "area",
@@ -238,8 +240,24 @@ def test_pipeline_returns_unknown_shape_when_no_color_contour_exists() -> None:
 @pytest.mark.parametrize(
     ("color", "shape", "expected"),
     [
-        ("Blue", "Triangle", ("Blue", "Triangle", "Station B → Building 3")),
-        ("Red", "Circle", ("Red", "Circle", "Station A → Building 1")),
+        (
+            "Blue",
+            "Triangle",
+            (
+                "Blue",
+                "Triangle",
+                "Checkpoint North · Andheri East → One BKC · Bandra Kurla Complex",
+            ),
+        ),
+        (
+            "Red",
+            "Circle",
+            (
+                "Red",
+                "Circle",
+                "Hub Alpha · Bandra Kurla Complex → Godrej One · Vikhroli East",
+            ),
+        ),
     ],
 )
 def test_decode_code_maps_valid_color_shape_pairs(
