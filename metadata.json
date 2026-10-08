@@ -1,0 +1,6 @@
+{
+  "name": "DabbaDecode",
+  "description": "Computer-vision system for reading color-and-symbol codes on Mumbai dabbawala tiffin lids and translating them into delivery instructions.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
