@@ -298,12 +298,13 @@ main {
   }
 
   .landing-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.5rem;
     margin: 1rem 0 1.1rem;
   }
 
   .landing-feature {
-    min-height: 4.7rem;
+    min-height: 4rem;
     column-gap: 0.4rem;
     padding: 0.55rem;
     border-radius: 0.75rem;
@@ -321,6 +322,51 @@ main {
 
   .landing-loader {
     max-width: 24rem;
+  }
+}
+
+@media (max-height: 650px) {
+  .landing-screen {
+    place-items: start center;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .landing-logo {
+    height: min(30svh, 12rem);
+  }
+
+  .landing-features {
+    margin-top: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .landing-feature {
+    min-height: 3.5rem;
+  }
+}
+
+@media (max-width: 640px) and (max-height: 650px) {
+  .landing-hero {
+    flex-direction: row;
+    gap: 0.75rem;
+  }
+
+  .landing-logo {
+    height: min(40svh, 12rem);
+    max-width: 38vw;
+  }
+
+  .landing-copy {
+    text-align: left;
+  }
+
+  .landing-copy h1 {
+    font-size: clamp(1.35rem, 5vw, 1.8rem);
+  }
+
+  .landing-description {
+    font-size: 0.72rem;
   }
 }
 

@@ -12,6 +12,7 @@ from pipeline import (
     decode_code,
     clean_mask,
     detect_edges,
+    is_supported_project_image,
     preprocess_image,
     process_image,
     segment_color,
@@ -235,6 +236,35 @@ def test_pipeline_returns_unknown_shape_when_no_color_contour_exists() -> None:
     assert result["shape_metrics"]["area"] == 0
     assert result["stages"]["contour"]
     assert "error" not in result
+
+
+@pytest.mark.parametrize(
+    "filename",
+    [
+        "blue_circle_bright_01.jpg",
+        "red_triangle_normal_01.jpg",
+        "green_square_low_01.jpg",
+        "yellow_star_bright_01.jpg",
+        "blue_triangle_low_01.jpg",
+        "red_circle_bright_01.jpg",
+    ],
+)
+def test_project_image_guard_accepts_supported_dataset_samples(filename: str) -> None:
+    backend_dir = Path(__file__).resolve().parents[1]
+    image = cv2.imread(
+        str(backend_dir / "dataset" / "images" / filename),
+        cv2.IMREAD_COLOR,
+    )
+
+    assert image is not None
+    assert is_supported_project_image(image)
+
+
+def test_project_image_guard_rejects_unrelated_image() -> None:
+    image = np.full((256, 256, 3), (230, 220, 200), dtype=np.uint8)
+    cv2.rectangle(image, (8, 8), (150, 150), (0, 255, 255), thickness=-1)
+
+    assert not is_supported_project_image(image)
 
 
 @pytest.mark.parametrize(

@@ -222,6 +222,41 @@ def identify_color(
     return color if matched_pixels > 0 else None
 
 
+def is_supported_project_image(img: np.ndarray) -> bool:
+    """Check for a substantial, centered project-color mark using classical HSV rules."""
+    _validate_color_image(img)
+    resized = resize_image(img, max_side=256)
+    hsv_img = cv2.cvtColor(resized, cv2.COLOR_BGR2HSV)
+    height, width = hsv_img.shape[:2]
+
+    for ranges in COLOR_HSV_RANGES.values():
+        mask = np.zeros((height, width), dtype=np.uint8)
+        for lower, upper in ranges:
+            mask = cv2.bitwise_or(
+                mask,
+                cv2.inRange(
+                    hsv_img,
+                    np.asarray((lower[0], 120, 18), dtype=np.uint8),
+                    np.asarray((upper[0], 255, 255), dtype=np.uint8),
+                ),
+            )
+        count, _, stats, centroids = cv2.connectedComponentsWithStats(
+            mask, connectivity=8
+        )
+        for label in range(1, count):
+            x, y, box_width, box_height, area = stats[label]
+            center_x, center_y = centroids[label]
+            if (
+                area / (height * width) >= 0.025
+                and box_width / width >= 0.22
+                and box_height / height >= 0.22
+                and abs(center_x - width / 2) / width <= 0.12
+                and abs(center_y - height / 2) / height <= 0.12
+            ):
+                return True
+    return False
+
+
 def decode_code(color: str | None, shape: str | None) -> tuple[str, str, str]:
     """Map valid color and shape labels to an illustrative Mumbai route."""
     if color not in COLOR_INSTRUCTIONS or shape not in SYMBOL_INSTRUCTIONS:

@@ -240,8 +240,8 @@ export const ScanPage: React.FC<ScanPageProps> = ({
         <div className="lg:col-span-5 flex flex-col gap-6 w-full">
           {/* Result Card */}
           <div className="bg-white rounded-2xl p-5 sm:p-7 border border-[#1F2A44]/10 shadow-sm relative overflow-hidden">
-            <h2 className="text-xs font-mono uppercase tracking-wider text-[#1F2A44]/60 mb-4">
-              Pipeline Decoding Output
+            <h2 className="text-sm font-semibold text-[#1F2A44] mb-4">
+              Decode result
             </h2>
 
             {loading ? (
@@ -309,13 +309,12 @@ export const ScanPage: React.FC<ScanPageProps> = ({
             )}
           </div>
 
-          {/* Small Monospace Panel: shape_metrics */}
+          {/* Shape measurements */}
           <div className="bg-white rounded-2xl p-5 border border-[#1F2A44]/10 shadow-sm">
             <div className="flex items-center justify-between pb-3 border-b border-[#1F2A44]/10">
-              <span className="text-xs font-mono font-medium text-[#1F2A44]/70">
-                shape_metrics
+              <span className="text-sm font-semibold text-[#1F2A44]">
+                Shape details
               </span>
-              <span className="text-[11px] font-mono text-[#1F2A44]/50">cv2.moments</span>
             </div>
 
             {loading ? (
@@ -358,8 +357,8 @@ export const ScanPage: React.FC<ScanPageProps> = ({
                 </div>
               </div>
             ) : (
-              <div className="py-4 text-center text-xs font-mono text-[#1F2A44]/40">
-                Metrics will appear upon pipeline run
+              <div className="py-4 text-center text-xs text-[#1F2A44]/45">
+                Shape details will appear here.
               </div>
             )}
           </div>

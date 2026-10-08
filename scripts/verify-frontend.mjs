@@ -13,6 +13,10 @@ const files = {
     new URL('../src/utils/imagePipeline.ts', import.meta.url),
     'utf8'
   ),
+  imageValidation: await readFile(
+    new URL('../src/utils/projectImageValidation.ts', import.meta.url),
+    'utf8'
+  ),
   evaluation: await readFile(
     new URL('../src/pages/EvaluationPage.tsx', import.meta.url),
     'utf8'
@@ -25,7 +29,7 @@ assert.match(files.api, /Backend request timed out after \$\{API_CONFIG\.TIMEOUT
 assert.match(files.api, /throw new Error\(/);
 assert.doesNotMatch(files.api, /falling back to mock mode/);
 assert.match(files.api, /fetch\(`\$\{API_CONFIG\.BASE_URL\}\/api\/evaluation`/);
-assert.match(files.app, /Live backend processing failed/);
+assert.match(files.app, /Image could not be processed/);
 assert.match(files.app, /handleRunPipeline\(undefined, undefined, undefined, mode\)/);
 assert.match(files.app, /handleRunPipeline\(currentImage, undefined, undefined, 'manual'\)/);
 assert.match(files.scan, /onRunPipeline\('auto'\)/);
@@ -40,6 +44,14 @@ assert.match(files.landing, /role="progressbar"/);
 assert.match(files.landing, /map\(\(\{ icon: Icon, label, number \}\)/);
 assert.match(files.codebookPage, /VLP · 9EX12 · E · 12 · E · 3/);
 assert.match(files.codebookPage, /does not read letters or numbers/);
+assert.match(files.imageValidation, /MINIMUM_SATURATION = 120/);
+assert.match(files.imageValidation, /MAXIMUM_CENTER_OFFSET = 0\.12/);
+assert.match(files.imageValidation, /Image not recognized/);
+assert.match(files.app, /await validateProjectImage\(file\)/);
+assert.match(files.app, /await validateProjectImage\(imageDataUrl\)/);
+assert.doesNotMatch(files.scan, />\s*shape_metrics\s*</);
+assert.doesNotMatch(files.scan, />\s*cv2\.moments\s*</);
+assert.doesNotMatch(files.navbar, /Target:|http:\/\/localhost:5000|Test Ping/);
 const logo = await readFile(new URL('../public/logo.png', import.meta.url));
 assert.equal(logo.subarray(1, 4).toString(), 'PNG');
 assert.equal(logo[25], 6, 'Logo PNG must retain its transparent alpha channel');

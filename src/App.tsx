@@ -32,6 +32,7 @@ import {
   generateCVStages,
 } from './utils/imagePipeline';
 import { API_CONFIG, checkBackendHealth, processImage } from './api';
+import { validateProjectImage } from './utils/projectImageValidation';
 
 export default function App() {
   const [showLanding, setShowLanding] = useState(true);
@@ -226,19 +227,39 @@ export default function App() {
 
   // Upload image handler
   const handleUploadImage = (file: File) => {
-    if (!file.type.startsWith('image/')) {
-      addToast('error', 'Invalid file type. Please upload a PNG, JPG, or WEBP image.');
+    if (!['image/png', 'image/jpeg'].includes(file.type)) {
+      const message = 'Unsupported image. Please upload a PNG or JPG photo.';
+      setResult(null);
+      setProcessingError(message);
+      addToast('error', message);
       return;
     }
 
     setSelectedSampleId(null);
     const reader = new FileReader();
+    reader.onerror = () => {
+      const message = 'The selected image could not be read.';
+      setResult(null);
+      setProcessingError(message);
+      addToast('error', message);
+    };
     reader.onload = (e) => {
       const dataUrl = e.target?.result as string;
       setCurrentImage(dataUrl);
-      addToast('info', 'Image uploaded. Running computer-vision pipeline...');
-      // Execute pipeline with uploaded data URL
-      handleRunPipeline(file, undefined, dataUrl);
+      void (async () => {
+        try {
+          await validateProjectImage(file);
+          setProcessingError(null);
+          addToast('info', 'Image uploaded. Running computer-vision pipeline...');
+          await handleRunPipeline(file, undefined, dataUrl);
+        } catch (error: unknown) {
+          const message =
+            error instanceof Error ? error.message : 'The selected image could not be processed.';
+          setResult(null);
+          setProcessingError(message);
+          addToast('error', message);
+        }
+      })();
     };
     reader.readAsDataURL(file);
   };
@@ -247,8 +268,20 @@ export default function App() {
   const handleWebcamCapture = (imageDataUrl: string) => {
     setSelectedSampleId(null);
     setCurrentImage(imageDataUrl);
-    addToast('info', 'Webcam photo captured. Running pipeline...');
-    handleRunPipeline(imageDataUrl, undefined, imageDataUrl);
+    void (async () => {
+      try {
+        await validateProjectImage(imageDataUrl);
+        setProcessingError(null);
+        addToast('info', 'Webcam photo captured. Running pipeline...');
+        await handleRunPipeline(imageDataUrl, undefined, imageDataUrl);
+      } catch (error: unknown) {
+        const message =
+          error instanceof Error ? error.message : 'The captured image could not be processed.';
+        setResult(null);
+        setProcessingError(message);
+        addToast('error', message);
+      }
+    })();
   };
 
   // Tuner param changes (debounced re-run)
@@ -369,16 +402,18 @@ export default function App() {
         onCheckBackend={handleCheckBackend}
       />
 
-      {processingError && !useMockData && (
+      {processingError && (
         <div
           className="mx-auto mt-4 w-[min(96%,72rem)] rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900 shadow-sm"
           role="alert"
         >
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="font-semibold">Live backend processing failed</p>
+              <p className="font-semibold">Image could not be processed</p>
               <p className="mt-1">{processingError}</p>
-              <p className="mt-1 text-xs">No mock result was substituted. Check that the backend is running and retry.</p>
+              {!useMockData && (
+                <p className="mt-1 text-xs">No mock result was substituted. Check the backend and retry.</p>
+              )}
             </div>
             <button
               type="button"

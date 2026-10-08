@@ -13,7 +13,7 @@ from werkzeug.exceptions import HTTPException
 
 from config import DEFAULT_TUNER_PARAMS
 from evaluate import evaluate_dataset
-from pipeline import process_image
+from pipeline import is_supported_project_image, process_image
 from utils import is_safe_image_format
 
 
@@ -21,6 +21,10 @@ app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024
 CORS(app, resources={r"/api/*": {"origins": "http://localhost:3000"}})
 RESULTS_PATH = Path(__file__).resolve().parent / "results.json"
+UNSUPPORTED_PROJECT_IMAGE_MESSAGE = (
+    "Image not recognized. Upload a clear, centered tiffin-lid photo with "
+    "a red, blue, green, or yellow circle, square, triangle, or star."
+)
 
 PARAMETER_LIMITS = {
     "h_min": 179,
@@ -169,6 +173,8 @@ def process() -> Response | tuple[Response, int]:
         image = None
     if image is None:
         return _error_response("The uploaded file is not a valid image", 400)
+    if not is_supported_project_image(image):
+        return _error_response(UNSUPPORTED_PROJECT_IMAGE_MESSAGE, 422)
 
     try:
         mode = _parse_mode()
@@ -185,7 +191,7 @@ def process() -> Response | tuple[Response, int]:
         return _error_response("Image processing failed", 500)
 
     if result["instruction"] == "No Code Detected":
-        return _error_response("No valid color and shape code detected", 422)
+        return _error_response(UNSUPPORTED_PROJECT_IMAGE_MESSAGE, 422)
 
     return jsonify(result), 200
 

@@ -35,8 +35,8 @@ def client():
 
 
 def sample_bytes(filename: str = "blue_circle_bright_01.jpg") -> bytes:
-    """Read an existing labeled sample image from the backend dataset."""
-    image_path = BACKEND_DIR / "images" / filename
+    """Read an existing labeled sample image from the canonical dataset."""
+    image_path = BACKEND_DIR / "dataset" / "images" / filename
     image_bytes = image_path.read_bytes()
     assert cv2.imdecode(np.frombuffer(image_bytes, dtype=np.uint8), cv2.IMREAD_COLOR) is not None
     return image_bytes
@@ -89,6 +89,36 @@ def test_process_returns_frontend_contract_for_valid_sample(client, mode: str) -
     assert data["instruction"] == (
         "Checkpoint North · Andheri East → Godrej One · Vikhroli East"
     )
+
+
+@pytest.mark.parametrize(
+    ("filename", "expected_color", "expected_shape"),
+    [
+        ("blue_circle_bright_01.jpg", "Blue", "Circle"),
+        ("red_triangle_normal_01.jpg", "Red", "Triangle"),
+        ("green_square_low_01.jpg", "Green", "Square"),
+        ("yellow_star_bright_01.jpg", "Yellow", "Star"),
+        ("blue_triangle_low_01.jpg", "Blue", "Triangle"),
+        ("red_circle_bright_01.jpg", "Red", "Circle"),
+    ],
+)
+def test_process_classifies_representative_dataset_images(
+    client, filename: str, expected_color: str, expected_shape: str
+) -> None:
+    response = client.post(
+        "/api/process",
+        data={
+            "mode": "auto",
+            "image": (io.BytesIO(sample_bytes(filename)), filename),
+        },
+        content_type="multipart/form-data",
+    )
+
+    assert response.status_code == 200
+    data = response.get_json()
+    assert_success_contract(data)
+    assert data["color"] == expected_color
+    assert data["shape"] == expected_shape
 
 
 def test_process_defaults_to_manual_mode(client) -> None:
@@ -176,9 +206,27 @@ def test_no_code_returns_json_error_status_not_success(client) -> None:
 
     assert response.status_code == 422
     assert response.is_json
-    assert response.get_json() == {
-        "message": "No valid color and shape code detected"
-    }
+    assert "Image not recognized" in response.get_json()["message"]
+
+
+def test_process_rejects_a_large_but_uncentered_color_mark(client) -> None:
+    image = np.full((256, 256, 3), (235, 220, 190), dtype=np.uint8)
+    cv2.rectangle(image, (8, 8), (150, 150), (0, 255, 255), thickness=-1)
+    success, encoded = cv2.imencode(".png", image)
+    assert success
+
+    response = client.post(
+        "/api/process",
+        data={
+            "mode": "auto",
+            "image": (io.BytesIO(encoded.tobytes()), "poster.png"),
+        },
+        content_type="multipart/form-data",
+    )
+
+    assert response.status_code == 422
+    assert response.is_json
+    assert "Image not recognized" in response.get_json()["message"]
 
 
 def test_api_cors_allows_vite_dev_origin(client) -> None:
