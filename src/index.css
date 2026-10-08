@@ -107,8 +107,8 @@ main {
   inset: 0;
   z-index: 100;
   display: grid;
-  min-height: 100vh;
-  min-height: 100svh;
+  height: 100vh;
+  height: 100svh;
   overflow-x: hidden;
   overflow-y: auto;
   place-items: center;
@@ -121,7 +121,7 @@ main {
 }
 
 .landing-content {
-  width: min(100%, 58rem);
+  width: min(100%, 76rem);
   margin: auto;
   text-align: center;
 }
@@ -130,14 +130,14 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(1rem, 4vw, 3.5rem);
+  gap: clamp(1.5rem, 5vw, 5rem);
 }
 
 .landing-logo {
   display: block;
   width: auto;
-  height: clamp(13.5rem, 39svh, 23rem);
-  max-width: min(48vw, 20rem);
+  height: clamp(15rem, 48svh, 25rem);
+  max-width: min(48vw, 22rem);
   object-fit: contain;
   filter: drop-shadow(0 0.6rem 1rem rgb(31 42 68 / 10%));
 }
@@ -159,7 +159,7 @@ main {
 
 .landing-copy h1 {
   margin: 0;
-  font-size: clamp(1.75rem, 4.5vw, 3.5rem);
+  font-size: clamp(2rem, 5vw, 4.5rem);
   font-weight: 700;
   letter-spacing: -0.055em;
   line-height: 1.08;
