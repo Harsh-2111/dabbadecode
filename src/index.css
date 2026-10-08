@@ -101,3 +101,235 @@ main {
 .animate-radar-sweep {
   animation: radarRotate 4s linear infinite;
 }
+
+.landing-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  place-items: center;
+  padding: clamp(1rem, 4vh, 2.5rem) 1rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(255 255 255 / 55%), transparent 55%),
+    #dff5fb;
+  color: #1f2a44;
+  animation: landingFadeIn 500ms ease-out both;
+}
+
+.landing-content {
+  width: min(100%, 58rem);
+  margin: auto;
+  text-align: center;
+}
+
+.landing-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 4vw, 3.5rem);
+}
+
+.landing-logo {
+  display: block;
+  width: auto;
+  height: clamp(13.5rem, 39svh, 23rem);
+  max-width: min(48vw, 20rem);
+  object-fit: contain;
+  filter: drop-shadow(0 0.6rem 1rem rgb(31 42 68 / 10%));
+}
+
+.landing-copy {
+  max-width: 29rem;
+  text-align: left;
+}
+
+.landing-eyebrow {
+  margin: 0 0 0.7rem;
+  color: #2f6fed;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.landing-copy h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 4.5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+
+.landing-description {
+  max-width: 26rem;
+  margin: 1rem 0 0;
+  color: rgb(31 42 68 / 72%);
+  font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+  line-height: 1.7;
+}
+
+.landing-features {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: clamp(1.4rem, 4vh, 2.25rem) 0;
+}
+
+.landing-feature {
+  display: grid;
+  min-height: 6.25rem;
+  grid-template-columns: auto 1fr;
+  align-content: center;
+  align-items: center;
+  justify-items: start;
+  column-gap: 0.65rem;
+  row-gap: 0.35rem;
+  padding: 0.9rem;
+  border: 1px solid rgb(31 42 68 / 9%);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 62%);
+  color: #1f2a44;
+  font-size: clamp(0.67rem, 1.2vw, 0.82rem);
+  font-weight: 600;
+  text-align: left;
+  box-shadow: 0 0.4rem 1.2rem rgb(31 42 68 / 4%);
+}
+
+.landing-feature-number {
+  grid-column: 1 / -1;
+  color: rgb(31 42 68 / 45%);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+}
+
+.landing-feature-icon {
+  width: 1rem;
+  height: 1rem;
+  color: #2f6fed;
+}
+
+.landing-loader {
+  width: min(100%, 28rem);
+  margin: 0 auto;
+  text-align: left;
+}
+
+.landing-loader-copy {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #1f2a44;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.landing-loader-value {
+  color: #2f6fed;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.landing-loader-track {
+  height: 0.45rem;
+  margin-top: 0.65rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(31 42 68 / 12%);
+}
+
+.landing-loader-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2f6fed 0%, #35a6a0 100%);
+  box-shadow: 0 0 1rem rgb(47 111 237 / 28%);
+  transition: width 180ms ease-out;
+}
+
+.landing-loader-caption {
+  margin: 0.5rem 0 0;
+  color: rgb(31 42 68 / 58%);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+}
+
+@keyframes landingFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 640px) {
+  .landing-screen {
+    padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .landing-hero {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .landing-logo {
+    height: clamp(12rem, 36svh, 17rem);
+    max-width: min(70vw, 13rem);
+  }
+
+  .landing-copy {
+    text-align: center;
+  }
+
+  .landing-eyebrow {
+    margin-bottom: 0.45rem;
+    font-size: 0.62rem;
+  }
+
+  .landing-copy h1 {
+    font-size: clamp(1.65rem, 8vw, 2.35rem);
+  }
+
+  .landing-description {
+    max-width: 25rem;
+    margin: 0.55rem auto 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .landing-features {
+    gap: 0.5rem;
+    margin: 1rem 0 1.1rem;
+  }
+
+  .landing-feature {
+    min-height: 4.7rem;
+    column-gap: 0.4rem;
+    padding: 0.55rem;
+    border-radius: 0.75rem;
+    font-size: 0.65rem;
+  }
+
+  .landing-feature-icon {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+
+  .landing-feature-number {
+    font-size: 0.58rem;
+  }
+
+  .landing-loader {
+    max-width: 24rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-screen {
+    animation-duration: 1ms;
+  }
+
+  .landing-loader-fill {
+    transition-duration: 1ms;
+  }
+}

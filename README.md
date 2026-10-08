@@ -17,6 +17,8 @@
 
 This mini-project combines a browser-based scanning and tuning interface with a modular REST API. The backend exposes intermediate image previews and shape measurements, so a user can inspect how the final decision was made rather than receiving only a label.
 
+The responsive welcome screen introduces the four computer-vision features while the browser prepares the workspace. It automatically transitions to the decoder after initialization and the short progress sequence complete.
+
 ## How decoding works
 
 Each lid encodes a project-codebook route as a color plus a shape. These are illustrative Mumbai nodes and destinations, not official Dabbawala service stops or a representation of a real operational dispatch route.

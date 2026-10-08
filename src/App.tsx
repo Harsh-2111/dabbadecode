@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { LandingPage } from './components/LandingPage';
 import { Navbar } from './components/Navbar';
 import { ToastContainer } from './components/Toast';
 import { WebcamModal } from './components/WebcamModal';
@@ -33,6 +34,8 @@ import {
 import { API_CONFIG, checkBackendHealth, processImage } from './api';
 
 export default function App() {
+  const [showLanding, setShowLanding] = useState(true);
+  const [workspaceReady, setWorkspaceReady] = useState(false);
   const [currentPage, setCurrentPage] = useState<NavPage>('scan');
   const [currentImage, setCurrentImage] = useState<string | null>(null);
   const [result, setResult] = useState<ProcessResult | null>(null);
@@ -57,6 +60,7 @@ export default function App() {
 
   // Debounce ref for tuner
   const tunerTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const finishLanding = useCallback(() => setShowLanding(false), []);
 
   const addToast = (type: 'success' | 'error' | 'info', message: string) => {
     const id = Date.now().toString() + Math.random().toString(36).substring(2, 6);
@@ -116,6 +120,15 @@ export default function App() {
       setIsBackendConnected(connected);
     });
   }, []);
+
+  useEffect(() => {
+    if (!samples.length || !currentImage || (useMockData && !result)) return;
+
+    const frame = window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => setWorkspaceReady(true));
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [currentImage, result, samples.length, useMockData]);
 
   // Run pipeline on active image
   async function handleRunPipeline(
@@ -338,7 +351,14 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#1F2A44]">
+    <>
+    <div
+      aria-hidden={showLanding}
+      inert={showLanding}
+      className={`min-h-screen flex flex-col bg-[#FAF7F2] text-[#1F2A44] ${
+        showLanding ? 'invisible pointer-events-none' : ''
+      }`}
+    >
       {/* Horizontal Sticky Top Navigation Bar */}
       <Navbar
         currentPage={currentPage}
@@ -428,5 +448,7 @@ export default function App() {
       {/* Toast Notification Stack */}
       <ToastContainer toasts={toasts} onDismiss={removeToast} />
     </div>
+    {showLanding && <LandingPage appReady={workspaceReady} onComplete={finishLanding} />}
+    </>
   );
 }

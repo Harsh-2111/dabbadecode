@@ -5,6 +5,7 @@ const files = {
   api: await readFile(new URL('../src/api.ts', import.meta.url), 'utf8'),
   app: await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8'),
   navbar: await readFile(new URL('../src/components/Navbar.tsx', import.meta.url), 'utf8'),
+  landing: await readFile(new URL('../src/components/LandingPage.tsx', import.meta.url), 'utf8'),
   index: await readFile(new URL('../index.html', import.meta.url), 'utf8'),
   scan: await readFile(new URL('../src/pages/ScanPage.tsx', import.meta.url), 'utf8'),
   codebookPage: await readFile(new URL('../src/pages/CodebookPage.tsx', import.meta.url), 'utf8'),
@@ -31,6 +32,12 @@ assert.match(files.scan, /onRunPipeline\('auto'\)/);
 assert.match(files.evaluation, /fetchEvaluationResults\(\)/);
 assert.match(files.navbar, /src="\/logo\.png"/);
 assert.match(files.index, /href="\/logo\.png"/);
+assert.match(files.index, /rel="preload" as="image" href="\/logo\.png"/);
+assert.match(files.app, /<LandingPage appReady=\{workspaceReady\} onComplete=\{finishLanding\} \/>/);
+assert.match(files.app, /requestAnimationFrame\(\(\) => setWorkspaceReady\(true\)\)/);
+assert.match(files.landing, /MINIMUM_INTRO_MS = 3600/);
+assert.match(files.landing, /role="progressbar"/);
+assert.match(files.landing, /map\(\(\{ icon: Icon, label, number \}\)/);
 assert.match(files.codebookPage, /VLP · 9EX12 · E · 12 · E · 3/);
 assert.match(files.codebookPage, /does not read letters or numbers/);
 const logo = await readFile(new URL('../public/logo.png', import.meta.url));
