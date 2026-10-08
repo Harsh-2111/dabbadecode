@@ -35,6 +35,16 @@ Each lid encodes a project-codebook route as a color plus a shape. These are ill
 | Triangle | One BKC · Bandra Kurla Complex |
 | Star | Express Towers · Nariman Point |
 
+### Reference-style layered marks
+
+The Codebook page also explains the supplied visual reference as a sequence:
+`VLP · 9EX12 · E · 12 · E · 3` — suburb (`Vile Parle`), destination-side mark,
+building (`Express Towers`), floor, residential-station mark, and destination-station
+mark (`Nariman Point` example). This is an illustrative explanation of the attached
+reference, not a verified operational code standard. The current decoder does **not**
+read letters or numbers; its computer-vision pipeline classifies one lid color and one
+geometric symbol, then uses the separate project codebook above.
+
 The classical vision pipeline has ten logical stages:
 
 1. **Image preparation** — validate the input, resize it to a maximum side of 800 px, and apply a small Gaussian blur to reduce sensor noise.

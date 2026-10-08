@@ -4,7 +4,10 @@ import { readFile } from 'node:fs/promises';
 const files = {
   api: await readFile(new URL('../src/api.ts', import.meta.url), 'utf8'),
   app: await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8'),
+  navbar: await readFile(new URL('../src/components/Navbar.tsx', import.meta.url), 'utf8'),
+  index: await readFile(new URL('../index.html', import.meta.url), 'utf8'),
   scan: await readFile(new URL('../src/pages/ScanPage.tsx', import.meta.url), 'utf8'),
+  codebookPage: await readFile(new URL('../src/pages/CodebookPage.tsx', import.meta.url), 'utf8'),
   codebook: await readFile(
     new URL('../src/utils/imagePipeline.ts', import.meta.url),
     'utf8'
@@ -26,6 +29,13 @@ assert.match(files.app, /handleRunPipeline\(undefined, undefined, undefined, mod
 assert.match(files.app, /handleRunPipeline\(currentImage, undefined, undefined, 'manual'\)/);
 assert.match(files.scan, /onRunPipeline\('auto'\)/);
 assert.match(files.evaluation, /fetchEvaluationResults\(\)/);
+assert.match(files.navbar, /src="\/logo\.png"/);
+assert.match(files.index, /href="\/logo\.png"/);
+assert.match(files.codebookPage, /VLP · 9EX12 · E · 12 · E · 3/);
+assert.match(files.codebookPage, /does not read letters or numbers/);
+const logo = await readFile(new URL('../public/logo.png', import.meta.url));
+assert.equal(logo.subarray(1, 4).toString(), 'PNG');
+assert.equal(logo[25], 6, 'Logo PNG must retain its transparent alpha channel');
 for (const location of [
   'Hub Alpha · Bandra Kurla Complex',
   'Checkpoint North · Andheri East',

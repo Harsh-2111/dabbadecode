@@ -19,6 +19,14 @@ export const CodebookPage: React.FC<CodebookPageProps> = ({
 }) => {
   const colors: DetectedColor[] = ['Red', 'Blue', 'Green', 'Yellow'];
   const shapes: DetectedShape[] = ['Circle', 'Square', 'Triangle', 'Star'];
+  const referenceMarks = [
+    { code: 'VLP', label: 'Suburb', detail: 'Vile Parle', color: 'text-[#2FA66A]' },
+    { code: '9EX12', label: 'Destination code', detail: 'Dabbawala destination mark', color: 'text-[#E5484D]' },
+    { code: 'E', label: 'Building', detail: 'Express Towers', color: 'text-[#E5484D]' },
+    { code: '12', label: 'Floor', detail: 'Floor number', color: 'text-[#E5484D]' },
+    { code: 'E', label: 'Residential station', detail: 'Station code', color: 'text-[#2FA66A]' },
+    { code: '3', label: 'Destination station', detail: 'Nariman Point example', color: 'text-[#2FA66A]' },
+  ];
 
   const renderShapeIcon = (shape: DetectedShape, className: string = 'w-4 h-4') => {
     switch (shape) {
@@ -45,6 +53,40 @@ export const CodebookPage: React.FC<CodebookPageProps> = ({
           These are not official dabbawala dispatch routes.
         </p>
       </div>
+
+      <section
+        aria-labelledby="reference-format-title"
+        className="mb-6 rounded-2xl border border-[#1F2A44]/10 bg-white p-4 shadow-sm sm:p-6"
+      >
+        <div className="mb-4">
+          <h2 id="reference-format-title" className="text-base font-semibold text-[#1F2A44]">
+            Reference-style layered marking
+          </h2>
+          <p className="mt-1 text-xs leading-relaxed text-[#1F2A44]/65">
+            The reference example can be read as a sequence of location and delivery marks:
+            {' '}<span className="font-mono font-semibold text-[#1F2A44]">VLP · 9EX12 · E · 12 · E · 3</span>.
+          </p>
+        </div>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+          {referenceMarks.map((mark, index) => (
+            <div
+              key={`${mark.label}-${index}`}
+              className="min-w-0 rounded-xl border border-[#1F2A44]/10 bg-[#FAF7F2] p-3"
+            >
+              <div className={`font-mono text-lg font-bold ${mark.color}`}>{mark.code}</div>
+              <div className="mt-1 text-xs font-semibold text-[#1F2A44]">{mark.label}</div>
+              <div className="mt-0.5 break-words text-[11px] leading-snug text-[#1F2A44]/65">
+                {mark.detail}
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 rounded-lg bg-[#2F6FED]/5 px-3 py-2 text-xs leading-relaxed text-[#1F2A44]/75">
+          This is an explanatory rendering of the supplied reference, not a verified operational code standard.
+          The current vision pipeline detects lid color and geometric shape; it does not read letters or numbers.
+          Its color-and-shape codebook below remains a separate project demonstration.
+        </p>
+      </section>
 
       {/* Codebook 4x4 Grid Container */}
       <div className="bg-white rounded-2xl border border-[#1F2A44]/10 shadow-sm overflow-hidden p-6">

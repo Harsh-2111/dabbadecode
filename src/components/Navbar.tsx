@@ -45,49 +45,18 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header className="sticky top-0 z-40 w-full bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#1F2A44]/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Brand Zone: Inline SVG Logo + Wordmark */}
+          {/* Brand Zone */}
           <button
             onClick={() => handleNavClick('scan')}
             className="flex min-w-0 items-center gap-2 sm:gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F2A44] rounded-lg p-1"
             aria-label="DabbaDecode Home"
           >
-            {/* Inline SVG Logo: 3-tier steel tiffin carrier with top handle & scan viewfinder */}
-            <svg
-              className="h-8 w-8 sm:h-9 sm:w-9 text-[#1F2A44] transition-transform group-hover:scale-105 shrink-0"
-              viewBox="0 0 36 36"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
+            <img
+              src="/logo.png"
+              alt=""
               aria-hidden="true"
-            >
-              {/* Top Carrying Handle */}
-              <path
-                d="M11 9C11 5.5 13.5 3.5 18 3.5C22.5 3.5 25 5.5 25 9"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-              />
-              {/* Side Clamp Struts */}
-              <path d="M7.5 9.5V27.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeOpacity="0.4" />
-              <path d="M28.5 9.5V27.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeOpacity="0.4" />
-              {/* Tier 1 */}
-              <rect x="6.5" y="9" width="23" height="5.5" rx="2.5" fill="currentColor" />
-              {/* Tier 2 */}
-              <rect x="6.5" y="16" width="23" height="5.5" rx="2.5" fill="currentColor" />
-              {/* Tier 3 */}
-              <rect x="6.5" y="23" width="23" height="5.5" rx="2.5" fill="currentColor" />
-              {/* Viewfinder circle overlay */}
-              <circle
-                cx="25.5"
-                cy="19"
-                r="7.5"
-                stroke="#2F6FED"
-                strokeWidth="1.8"
-                strokeDasharray="2.5 2"
-                fill="white"
-                fillOpacity="0.9"
-              />
-              <circle cx="25.5" cy="19" r="2" fill="#2F6FED" />
-            </svg>
+              className="h-11 w-9 shrink-0 object-contain transition-transform group-hover:scale-105"
+            />
             <span className="truncate font-semibold text-base sm:text-lg tracking-tight text-[#1F2A44]">
               Dabba<span className="text-[#2F6FED]">Decode</span>
             </span>

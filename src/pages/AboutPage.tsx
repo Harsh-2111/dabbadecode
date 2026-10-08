@@ -28,6 +28,8 @@ export const AboutPage: React.FC = () => {
             algorithms to classify them, and maps the result to an illustrative Mumbai checkpoint-to-destination
             instruction. The codebook uses real locality and property names, but the pairings are fictional
             project examples, not official dabbawala routes or property affiliations.
+            The Codebook page also explains the layered VLP / 9EX12 reference example; the current
+            image pipeline does not perform text recognition and only detects color and shape.
           </p>
         </section>
 
