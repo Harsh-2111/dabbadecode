@@ -71,7 +71,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ appReady, onComplete }
             }}
           />
           <div className="landing-copy">
-            <p className="landing-eyebrow">A classical computer-vision project</p>
+            <p className="landing-eyebrow">Image video processing project</p>
             <h1>Every tiffin mark tells a story.</h1>
             <p className="landing-description">
               Track, analyze, and decode color-and-shape markings with explainable image processing.
