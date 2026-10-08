@@ -54,7 +54,7 @@ export default function App() {
 
   // Samples
   const [samples, setSamples] = useState<SampleImageItem[]>([]);
-  const [selectedSampleId, setSelectedSampleId] = useState<string | null>('sample-1');
+  const [selectedSampleId, setSelectedSampleId] = useState<string | null>(null);
 
   // Toasts
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
@@ -75,7 +75,7 @@ export default function App() {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   };
 
-  // Initialize samples and load initial sample (Sample 1: Blue Triangle)
+  // Initialize sample previews without selecting a detection by default.
   useEffect(() => {
     // Generate previews for the 4 samples
     const sampleItems: SampleImageItem[] = SAMPLE_IMAGES.map((s) => {
@@ -92,30 +92,6 @@ export default function App() {
 
     setSamples(sampleItems);
 
-    // Initial load: Sample 1 (Blue Triangle)
-    const initialSample = sampleItems[0];
-    if (initialSample) {
-      const initialCV = generateCVStages(
-        initialSample.color,
-        initialSample.shape,
-        0.94,
-        PRESET_TUNER_PARAMS[initialSample.color]
-      );
-      setCurrentImage(initialCV.stages.original);
-      if (useMockData) {
-        setResult({
-          color: initialSample.color,
-          shape: initialSample.shape,
-          confidence: 0.94,
-          instruction: initialCV.instruction,
-          stages: initialCV.stages,
-          shape_metrics: initialCV.metrics,
-        });
-      } else {
-        setResult(null);
-      }
-    }
-
     // Check backend status if live mode is ever selected
     checkBackendHealth().then((connected) => {
       setIsBackendConnected(connected);
@@ -123,13 +99,13 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (!samples.length || !currentImage || (useMockData && !result)) return;
+    if (!samples.length) return;
 
     const frame = window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => setWorkspaceReady(true));
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [currentImage, result, samples.length, useMockData]);
+  }, [samples.length]);
 
   // Run pipeline on active image
   async function handleRunPipeline(
@@ -169,21 +145,23 @@ export default function App() {
         originalDataUrl,
         mode
       );
-      setResult(res);
-
-      if (res.stages?.original) {
-        setCurrentImage(res.stages.original);
-      }
 
       if (res.error) {
+        setResult(null);
+        setCurrentImage(null);
         setProcessingError(res.error);
         addToast('error', res.error);
       } else {
+        setResult(res);
+        if (res.stages?.original) {
+          setCurrentImage(res.stages.original);
+        }
         addToast('success', `Decoded: ${res.color} + ${res.shape} → ${res.instruction}`);
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Pipeline execution failed';
       setResult(null);
+      setCurrentImage(null);
       setProcessingError(msg);
       addToast('error', msg);
     } finally {
@@ -230,6 +208,7 @@ export default function App() {
     if (!['image/png', 'image/jpeg'].includes(file.type)) {
       const message = 'Unsupported image. Please upload a PNG or JPG photo.';
       setResult(null);
+      setCurrentImage(null);
       setProcessingError(message);
       addToast('error', message);
       return;
@@ -240,6 +219,7 @@ export default function App() {
     reader.onerror = () => {
       const message = 'The selected image could not be read.';
       setResult(null);
+      setCurrentImage(null);
       setProcessingError(message);
       addToast('error', message);
     };
@@ -256,6 +236,7 @@ export default function App() {
           const message =
             error instanceof Error ? error.message : 'The selected image could not be processed.';
           setResult(null);
+          setCurrentImage(null);
           setProcessingError(message);
           addToast('error', message);
         }
@@ -278,6 +259,7 @@ export default function App() {
         const message =
           error instanceof Error ? error.message : 'The captured image could not be processed.';
         setResult(null);
+        setCurrentImage(null);
         setProcessingError(message);
         addToast('error', message);
       }

@@ -119,12 +119,7 @@ export const ScanPage: React.FC<ScanPageProps> = ({
                     className="w-full h-full object-cover select-none pointer-events-none"
                     referrerPolicy="no-referrer"
                   />
-                ) : (
-                  <div className="text-center p-4 text-[#1F2A44]/60 flex flex-col items-center">
-                    <Upload className="w-7 h-7 mb-2 opacity-50" />
-                    <span className="text-xs font-medium">Drop tiffin photo here</span>
-                  </div>
-                )}
+                ) : null}
 
                 {/* Animated Scanning Sweep when processing */}
                 {loading && (
@@ -136,13 +131,14 @@ export const ScanPage: React.FC<ScanPageProps> = ({
                   </div>
                 )}
 
-                {/* Static reticle guide markers */}
-                <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-                  <div className="w-4 h-4 sm:w-5 sm:h-5 border-t-2 border-l-2 border-[#1F2A44]/30 absolute top-6 left-6" />
-                  <div className="w-4 h-4 sm:w-5 sm:h-5 border-t-2 border-r-2 border-[#1F2A44]/30 absolute top-6 right-6" />
-                  <div className="w-4 h-4 sm:w-5 sm:h-5 border-b-2 border-l-2 border-[#1F2A44]/30 absolute bottom-6 left-6" />
-                  <div className="w-4 h-4 sm:w-5 sm:h-5 border-b-2 border-r-2 border-[#1F2A44]/30 absolute bottom-6 right-6" />
-                </div>
+                {currentImage && (
+                  <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
+                    <div className="w-4 h-4 sm:w-5 sm:h-5 border-t-2 border-l-2 border-[#1F2A44]/30 absolute top-6 left-6" />
+                    <div className="w-4 h-4 sm:w-5 sm:h-5 border-t-2 border-r-2 border-[#1F2A44]/30 absolute top-6 right-6" />
+                    <div className="w-4 h-4 sm:w-5 sm:h-5 border-b-2 border-l-2 border-[#1F2A44]/30 absolute bottom-6 left-6" />
+                    <div className="w-4 h-4 sm:w-5 sm:h-5 border-b-2 border-r-2 border-[#1F2A44]/30 absolute bottom-6 right-6" />
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -300,11 +296,7 @@ export const ScanPage: React.FC<ScanPageProps> = ({
               </div>
             ) : (
               /* Empty state */
-              <div className="py-8 text-center text-[#1F2A44]/50">
-                <p className="text-sm">No detection output yet.</p>
-                <p className="text-xs text-[#1F2A44]/40 mt-1">
-                  Upload an image or select a sample, then click "Run Pipeline".
-                </p>
+              <div className="h-28 rounded-xl bg-black" aria-label="Empty detection output">
               </div>
             )}
           </div>
@@ -357,8 +349,10 @@ export const ScanPage: React.FC<ScanPageProps> = ({
                 </div>
               </div>
             ) : (
-              <div className="py-4 text-center text-xs text-[#1F2A44]/45">
-                Shape details will appear here.
+              <div
+                className="mt-3 h-20 rounded-lg bg-black"
+                aria-label="Empty shape details"
+              >
               </div>
             )}
           </div>
