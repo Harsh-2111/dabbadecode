@@ -167,10 +167,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                     onClick={() => {
                       onCheckBackend();
                     }}
-                    className="min-h-11 flex-1 flex items-center justify-center gap-1.5 rounded-lg bg-[#1F2A44] px-3 py-2 text-white hover:bg-[#1F2A44]/90 text-xs font-medium"
+                    disabled={useMockData}
+                    className="min-h-11 flex-1 flex items-center justify-center gap-1.5 rounded-lg bg-[#1F2A44] px-3 py-2 text-white hover:bg-[#1F2A44]/90 text-xs font-medium disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {isBackendConnected ? <Wifi className="w-3.5 h-3.5" /> : <WifiOff className="w-3.5 h-3.5" />}
-                    Check connection
+                    {useMockData ? 'Mock mode does not need a backend' : 'Check connection'}
                   </button>
                 </div>
               </div>

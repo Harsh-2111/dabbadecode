@@ -333,8 +333,6 @@ export default function App() {
         setIsBackendConnected(connected);
         if (connected) {
           addToast('success', 'Connected to Python/Flask backend on http://localhost:5000');
-        } else {
-          addToast('error', 'Flask backend offline at http://localhost:5000. Live processing will show an error until it reconnects.');
         }
       });
     } else {
@@ -347,8 +345,6 @@ export default function App() {
     setIsBackendConnected(connected);
     if (connected) {
       addToast('success', 'Backend reachable at http://localhost:5000');
-    } else {
-      addToast('error', 'Backend not reachable at http://localhost:5000');
     }
   };
 
