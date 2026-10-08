@@ -127,7 +127,10 @@ export default function App() {
     try {
       const hint = hintOverride || {
         color: (result?.color as DetectedColor) || selectedColorPreset || 'Blue',
-        shape: (result?.shape as DetectedShape) || 'Triangle',
+        shape:
+          (result?.shape as DetectedShape) ||
+          samples.find((sample) => sample.id === selectedSampleId)?.shape ||
+          'Triangle',
       };
 
       const originalDataUrl =
@@ -174,6 +177,8 @@ export default function App() {
     setSelectedSampleId(sample.id);
     setSelectedColorPreset(sample.color);
     setTunerParams(PRESET_TUNER_PARAMS[sample.color]);
+    setProcessingError(null);
+    setResult(null);
 
     const generated = generateCVStages(
       sample.color,
@@ -182,25 +187,7 @@ export default function App() {
       PRESET_TUNER_PARAMS[sample.color]
     );
     setCurrentImage(generated.stages.original);
-    if (useMockData) {
-      setResult({
-        color: sample.color,
-        shape: sample.shape,
-        confidence: 0.94,
-        instruction: generated.instruction,
-        stages: generated.stages,
-        shape_metrics: generated.metrics,
-      });
-      addToast('success', `Loaded ${sample.color} ${sample.shape} (${sample.instruction})`);
-    } else {
-      setResult(null);
-      void handleRunPipeline(
-        generated.stages.original,
-        { color: sample.color, shape: sample.shape },
-        generated.stages.original,
-        'auto'
-      );
-    }
+    addToast('info', `Loaded ${sample.color} ${sample.shape}. Run the pipeline to decode it.`);
   };
 
   // Upload image handler
